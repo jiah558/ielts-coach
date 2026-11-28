@@ -3,56 +3,234 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#1f6f62">
 <title>雅思教练 · IELTS Coach</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
-<style>
-:root{--bg:#f5f6fa;--card:#fff;--text:#1d2433;--sub:#6b7487;--line:#e4e7ee;--acc:#4f46e5;--acc2:#eef0ff;--ok:#16a06a;--warn:#d98a00;--bad:#dc3d43;--okbg:#e6f6ee;--warnbg:#fff4dc;--badbg:#fde8e9;--infobg:#e9f0ff}
-@media(prefers-color-scheme:dark){:root{--bg:#10131a;--card:#181c26;--text:#e8ebf2;--sub:#98a1b5;--line:#2a3040;--acc:#8b86ff;--acc2:#23264a;--ok:#3ccf91;--warn:#f5b73d;--bad:#ff6b70;--okbg:#14352a;--warnbg:#3a2f12;--badbg:#3d1c1f;--infobg:#1b2a4a}}
+<style>:root{
+  --bg:#f3f4f1;
+  --bg2:#eaeee9;
+  --card:#ffffff;
+  --text:#1a211e;
+  --sub:#65706b;
+  --line:#e3e7e2;
+  --line2:#cfd6d1;
+  --acc:#1f6f62;
+  --acc-hover:#18594e;
+  --acc2:#e6f3f0;
+  --acc-ink:#0f4f45;
+  --ok:#217a4c;
+  --warn:#9a6c0c;
+  --bad:#c23b3e;
+  --okbg:#e7f6ee;
+  --warnbg:#faf3e0;
+  --badbg:#fbeaea;
+  --infobg:#e6f3f0;
+  --shadow:0 1px 2px rgba(26,33,30,.04),0 10px 28px -10px rgba(26,33,30,.12);
+  --shadow-sm:0 1px 2px rgba(26,33,30,.05);
+  --radius:20px;
+  --sans:"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  --num:Inter,ui-sans-serif,system-ui,"Segoe UI","SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei UI",sans-serif;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#121615;--bg2:#1a211e;--card:#1b221f;--text:#e8eeeb;--sub:#8e9994;
+  --line:#2b3431;--line2:#3d4844;--acc:#5cbcad;--acc-hover:#7dcec1;--acc2:#1c322e;
+  --acc-ink:#b7e6dd;--ok:#4eca86;--warn:#e0b04a;--bad:#f07173;
+  --okbg:#163226;--warnbg:#32280f;--badbg:#3a1c1e;--infobg:#1a2e2b;
+  --shadow:0 1px 2px rgba(0,0,0,.28),0 14px 32px -10px rgba(0,0,0,.45);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+}}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);padding-bottom:84px}
-.wrap{max-width:860px;margin:0 auto;padding:14px}
-h1{font-size:19px;margin:6px 0 2px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:12px 0 6px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.sub{color:var(--sub);font-size:13px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-.stat b{display:block;font-size:24px;line-height:1.2}.stat span{font-size:12px;color:var(--sub)}
-.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:6px;transition:width .3s}
+html{color-scheme:light dark}
+body{
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.65;
+  background:
+    radial-gradient(900px 420px at 8% -8%,rgba(31,111,98,.07),transparent 55%),
+    radial-gradient(700px 360px at 100% 0,rgba(31,111,98,.04),transparent 50%),
+    var(--bg);
+  color:var(--text);
+  padding-bottom:108px;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.wrap{max-width:740px;margin:0 auto;padding:20px 20px 12px}
+h1{font-size:1.625rem;line-height:1.25;font-weight:650;letter-spacing:-.03em;margin:2px 0 6px}
+h2{font-size:.97rem;line-height:1.4;font-weight:650;letter-spacing:.01em;margin:0 0 14px}
+h3{font-size:.9rem;margin:14px 0 8px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--acc);margin:0 0 2px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+@media(max-width:859px){.phase-meta .sp{display:none}.phase-meta .meta-end{flex-basis:100%;margin-top:4px}}
+.sub{color:var(--sub);font-size:13.5px;line-height:1.55}
+.card{
+  background:var(--card);
+  border:1px solid rgba(26,33,30,.05);
+  border-radius:var(--radius);
+  padding:20px 22px;
+  margin:16px 0;
+  box-shadow:var(--shadow);
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:14px;margin:4px 0 8px}
+.stat{
+  background:var(--card);
+  border:1px solid rgba(26,33,30,.05);
+  border-radius:18px;
+  padding:16px 18px;
+  box-shadow:var(--shadow-sm);
+}
+.stat b{display:block;font-family:var(--num);font-variant-numeric:tabular-nums lining-nums;font-size:1.7rem;letter-spacing:-.03em;font-weight:650;line-height:1.15;margin:2px 0 6px}
+.stat span{display:block;font-size:12.5px;color:var(--sub);line-height:1.45}.stat .hint{font-size:12px;margin-top:2px}
+.bar{height:6px;background:var(--line2);border-radius:99px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}
 .bar.ok i{background:var(--ok)}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:10}
-nav button{flex:1;max-width:200px;border:0;background:none;color:var(--sub);padding:9px 4px 8px;font-size:12px;cursor:pointer}
-nav button .i{display:block;font-size:20px}nav button.on{color:var(--acc);font-weight:600}
-button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:7px 12px;cursor:pointer}
-button.p{background:var(--acc);border-color:var(--acc);color:#fff}
-button.sm{padding:3px 9px;font-size:12px}button.danger{color:var(--bad)}
-button:disabled{opacity:.5}
-input,select,textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:7px 9px;width:100%}
-label{display:block;font-size:13px;color:var(--sub);margin-bottom:3px}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:10px}
-.banner{border-radius:12px;padding:11px 14px;margin:12px 0;font-size:14px}
-.banner.ok{background:var(--okbg);color:var(--ok)}.banner.warn{background:var(--warnbg);color:var(--warn)}.banner.bad{background:var(--badbg);color:var(--bad)}.banner.info{background:var(--infobg);color:var(--acc)}
-.banner ul{margin:4px 0 0;padding-left:18px}.banner b{font-weight:700}
-.chip{display:inline-block;font-size:11px;color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:1px}
-.task{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.task:first-child{border-top:0}
-.task input[type=checkbox]{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--ok)}
-.task.done .tt{text-decoration:line-through;color:var(--sub)}
-.tt{font-weight:600}.td{font-size:13px;color:var(--sub);margin-top:2px}
-.tm{font-size:12px;color:var(--sub);white-space:nowrap}
-.timer{text-align:center}.clock{font-size:54px;font-weight:700;letter-spacing:2px;font-variant-numeric:tabular-nums;margin:6px 0}
-.pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
-.pill{border-radius:99px;padding:4px 12px;font-size:13px}.pill.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.badge{display:inline-block;background:var(--acc2);color:var(--acc);border-radius:8px;padding:1px 9px;font-size:12px;font-weight:600}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:center;padding:6px 3px;border-bottom:1px solid var(--line)}th{color:var(--sub);font-weight:500}
-details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:600}
-.dayrow{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px dashed var(--line);font-size:13px;cursor:pointer}
-.dayrow.today{background:var(--acc2);border-radius:8px;padding:6px 8px}
+nav{
+  position:fixed;left:14px;right:14px;bottom:14px;
+  background:color-mix(in srgb,var(--card) 86%,transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);
+  backdrop-filter:blur(18px) saturate(1.3);
+  border:1px solid var(--line);
+  border-radius:22px;
+  box-shadow:var(--shadow),0 8px 24px rgba(26,33,30,.08);
+  display:flex;justify-content:center;gap:2px;
+  padding:6px;
+  padding-bottom:max(6px,env(safe-area-inset-bottom));
+  z-index:20;
+}
+nav .brand{display:none}
+nav .tabs{display:flex;flex:1;max-width:520px;gap:2px}
+nav button{
+  flex:1;border:0;background:none;color:var(--sub);
+  padding:8px 4px 6px;font-size:11px;font-weight:550;letter-spacing:.02em;
+  cursor:pointer;border-radius:16px;line-height:1.2;
+}
+nav button .i{display:flex;justify-content:center;align-items:center;height:22px;margin-bottom:2px}
+nav button .i svg{width:22px;height:22px;display:block}
+nav button.on{color:var(--acc-ink);background:var(--acc2);font-weight:650}
+button,.btn{
+  font-family:inherit;font-size:14px;font-weight:550;line-height:1.2;
+  border:1px solid var(--line2);background:var(--card);color:var(--text);
+  border-radius:12px;padding:8px 16px;min-height:38px;cursor:pointer;
+  transition:background .15s,border-color .15s,box-shadow .15s,transform .1s,color .15s;
+}
+button:hover{background:var(--bg2)}
+button:active{transform:scale(.98)}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 1px 2px rgba(31,111,98,.28)}
+button.p:hover{background:var(--acc-hover);color:#fff}
+button.sm{padding:4px 10px;font-size:12px;min-height:30px;border-radius:9px}
+button.danger{color:var(--bad);border-color:transparent;background:var(--badbg)}
+button.danger:hover{background:var(--badbg)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+button.icon{
+  width:36px;min-width:36px;height:36px;min-height:36px;padding:0;
+  border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-size:14px;color:var(--text);
+}
+input,select,textarea{
+  font-family:inherit;font-size:15px;color:var(--text);
+  background:var(--bg);border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;width:100%;min-height:42px;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+input[type=number],input[type=date],.stat b,.clock,table,.num{
+  font-family:var(--num);font-variant-numeric:tabular-nums lining-nums;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2);background:var(--card);
+}
+label{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--sub);margin-bottom:6px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin-bottom:12px}
+.banner{border-radius:16px;padding:14px 16px;margin:16px 0;font-size:14px;line-height:1.6;border:1px solid transparent}
+.banner.ok{background:var(--okbg);color:var(--ok)}
+.banner.warn{background:var(--warnbg);color:var(--warn)}
+.banner.bad{background:var(--badbg);color:var(--bad)}
+.banner.info{background:var(--infobg);color:var(--acc-ink)}
+.banner ul{margin:6px 0 0;padding-left:18px}
+.banner b{font-weight:650}
+.chip{
+  display:inline-block;font-size:11px;font-weight:600;letter-spacing:.03em;
+  color:#fff;border-radius:7px;padding:2px 7px;margin-right:8px;vertical-align:1px;line-height:1.4;
+}
+.task{display:flex;gap:14px;padding:14px 14px;margin:0 -6px 8px;border:0;border-radius:14px;background:var(--bg);align-items:flex-start}
+.task:last-child{margin-bottom:0}
+.task input[type=checkbox]{
+  -webkit-appearance:none;appearance:none;
+  width:22px;height:22px;margin:3px 0 0;flex:none;
+  border:1.5px solid var(--line2);border-radius:7px;background:var(--card);
+  cursor:pointer;position:relative;transition:background .15s,border-color .15s,box-shadow .15s;
+}
+.task input[type=checkbox]:hover{border-color:var(--acc)}
+.task input[type=checkbox]:checked{background:var(--ok);border-color:var(--ok)}
+.task input[type=checkbox]:checked::after{
+  content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;
+  border:2px solid #fff;border-top:0;border-left:0;transform:rotate(45deg);
+}
+.task input[type=checkbox]:focus-visible{outline:none;box-shadow:0 0 0 3px var(--acc2)}
+.task.done{opacity:.72}
+.task.done .tt{text-decoration:line-through;color:var(--sub);font-weight:500}
+.tt{font-weight:600;line-height:1.45}
+.td{font-size:13px;color:var(--sub);margin-top:4px;line-height:1.55}
+.tm{font-size:12px;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums;font-family:var(--num)}
+.tm-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.task .sp{min-width:0}
+.timer{text-align:center}
+.clock{
+  font-family:var(--num);font-variant-numeric:tabular-nums lining-nums;
+  font-size:clamp(52px,11vw,72px);font-weight:620;letter-spacing:-.03em;
+  line-height:1;margin:14px 0 18px;color:var(--text);
+}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 4px}
+.pill{border-radius:99px;padding:6px 14px;font-size:13px;min-height:34px;background:var(--bg);border-color:transparent}
+.pill.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.pill.on:hover{background:var(--acc-hover);color:#fff}
+.badge{display:inline-block;background:var(--acc2);color:var(--acc-ink);border-radius:8px;padding:2px 9px;font-size:12px;font-weight:650;letter-spacing:.02em;line-height:1.4}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-family:var(--num);font-variant-numeric:tabular-nums}
+th,td{text-align:center;padding:10px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--sub);font-weight:600;font-size:12px;letter-spacing:.04em}
+details{border:0;border-top:1px solid var(--line);padding:2px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;padding:12px 6px;border-radius:10px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";display:inline-block;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);margin-right:10px;vertical-align:3px;transition:transform .15s}
+details[open] summary::before{transform:rotate(45deg);vertical-align:5px}
+.dayrow{display:flex;justify-content:space-between;gap:12px;padding:12px 12px;margin:4px 0;border:0;border-radius:12px;font-size:14px;cursor:pointer;line-height:1.45}
+.dayrow:hover{background:var(--bg)}
+.dayrow.today{background:var(--acc2)}
 svg{width:100%;height:auto;display:block}
-.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-top:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
-.flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{flex:1}
-.hint{font-size:12px;color:var(--sub)}
+svg text{font-family:var(--num)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-top:12px;line-height:1.4}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:1px}
+.flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.hint{font-size:13px;color:var(--sub);line-height:1.55}
+#toast{
+  position:fixed;left:50%;bottom:108px;transform:translateX(-50%);
+  background:var(--text);color:var(--card);padding:10px 18px;border-radius:99px;
+  font-size:13.5px;z-index:99;max-width:90%;text-align:center;
+  box-shadow:var(--shadow);pointer-events:none;
+}
+@media(min-width:860px){
+  body{padding-top:72px;padding-bottom:48px}
+  .wrap{max-width:980px;padding:28px 36px 20px}
+  .kicker{display:none}
+  nav{
+    top:0;bottom:auto;left:0;right:0;
+    height:64px;border-radius:0;border:0;border-bottom:1px solid var(--line);
+    padding:0 32px;display:flex;align-items:center;justify-content:space-between;
+    box-shadow:none;
+  }
+  nav .brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:16px;letter-spacing:-.02em;color:var(--text);white-space:nowrap}
+  nav .brand .logo{width:28px;height:28px;border-radius:8px;background:var(--acc);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:650;letter-spacing:0;font-family:var(--sans);line-height:1}
+  nav .tabs{flex:none;gap:4px;max-width:none}
+  nav button{flex:none;display:flex;flex-direction:row;align-items:center;gap:8px;padding:8px 14px;font-size:14px;border-radius:12px}
+  nav button .i{margin:0;height:18px}
+  nav button .i svg{width:18px;height:18px}
+  .grid{grid-template-columns:repeat(5,1fr)}
+  #toast{bottom:32px}
+}
+@media(min-width:860px) and (max-width:1040px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
 <body>
@@ -63,7 +241,7 @@ svg{width:100%;height:auto;display:block}
 "use strict";
 const SK={L:'听力',S:'口语',R:'阅读',W:'写作',V:'词汇',X:'复盘'};
 const SKORDER=['L','S','R','W','V','X'];
-const SKCOLOR={L:'#4f8cff',S:'#f5a524',R:'#22b07d',W:'#e5484d',V:'#8e6cf0',X:'#8b95a5'};
+const SKCOLOR={L:'#3d7eb8',S:'#c4842a',R:'#2a9a68',W:'#c2544a',V:'#6d62b0',X:'#7d8682'};
 const KEY='ielts-coach-v1';
 const PHASE={diag:'诊断期',build:'分项强化',sprint:'套题冲刺',final:'考前调整',exam:'考试日'};
 const PHASEDESC={
@@ -275,7 +453,7 @@ let actx=null;
 function ensureAudio(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}}
 function beep(){try{ensureAudio();[0,0.25,0.5].forEach(o=>{const os=actx.createOscillator(),g=actx.createGain();os.frequency.value=880;g.gain.value=.15;os.connect(g);g.connect(actx.destination);os.start(actx.currentTime+o);os.stop(actx.currentTime+o+.15)})}catch(e){}}
 function notify(t,b){beep();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}try{if('Notification' in window&&Notification.permission==='granted')new Notification(t,{body:b})}catch(e){}toast(t+' '+b)}
-function toast(msg){let e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:99px;font-size:14px;z-index:99;max-width:90%;text-align:center';document.body.appendChild(e)}e.textContent=msg;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3200)}
+function toast(msg){let e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.style.cssText='';document.body.appendChild(e)}e.textContent=msg;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3200)}
 const clockStr=ms=>{const s=Math.ceil(ms/1000);return p2(Math.floor(s/60))+':'+p2(s%60)};
 setInterval(()=>{
   const t=S.timer;
@@ -287,34 +465,39 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()})
 function chartMocks(){
   const ms=S.mocks.slice().sort((a,b)=>a.date<b.date?-1:1);
   if(!ms.length)return '<div class="hint">还没有模考记录。做完套题后在下面录入，这里会画出趋势。</div>';
-  const W=640,H=250,L=34,R=12,Tp=12,B=26,tgt=S.settings.target;
+  const W=640,H=260,L=36,R=14,Tp=16,B=28,tgt=S.settings.target;
   const lo=3.5,hi=9;const x=i=>ms.length===1?(L+W-R)/2:L+(W-L-R)*i/(ms.length-1);const y=v=>Tp+(H-Tp-B)*(1-(v-lo)/(hi-lo));
+  const tf=' font-size="11" font-family="Inter,system-ui,sans-serif" font-variant="tabular-nums"';
   let s='<svg viewBox="0 0 '+W+' '+H+'">';
-  for(let v=4;v<=9;v++)s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="4" y="'+(y(v)+4)+'" font-size="11" fill="var(--sub)">'+v+'</text>';
-  s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(tgt)+'" y2="'+y(tgt)+'" stroke="var(--ok)" stroke-dasharray="6 4" stroke-width="2"/><text x="'+(W-R-4)+'" y="'+(y(tgt)-5)+'" text-anchor="end" font-size="11" fill="var(--ok)">目标 '+tgt+'</text>';
-  const line=(k,col,w)=>{const pts=ms.map((m,i)=>m[k]==null?null:[x(i),y(m[k])]).filter(Boolean);if(!pts.length)return'';return '<polyline fill="none" stroke="'+col+'" stroke-width="'+w+'" opacity="'+(k==='O'?1:.7)+'" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>'+pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(k==='O'?4.5:2.5)+'" fill="'+col+'"/>').join('')};
+  for(let v=4;v<=9;v++)s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)" stroke-width="1"/><text x="4" y="'+(y(v)+4)+'" fill="var(--sub)"'+tf+'>'+v+'</text>';
+  s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(tgt)+'" y2="'+y(tgt)+'" stroke="var(--ok)" stroke-dasharray="5 5" stroke-width="1.5"/><text x="'+(W-R-4)+'" y="'+(y(tgt)-6)+'" text-anchor="end" fill="var(--ok)" font-weight="600"'+tf+'>目标 '+tgt+'</text>';
+  const line=(k,col,w)=>{const pts=ms.map((m,i)=>m[k]==null?null:[x(i),y(m[k])]).filter(Boolean);if(!pts.length)return'';return '<polyline fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" opacity="'+(k==='O'?1:.7)+'" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>'+pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(k==='O'?4.5:2.5)+'" fill="'+col+'"/>').join('')};
   const cols={L:SKCOLOR.L,R:SKCOLOR.R,W:SKCOLOR.W,S:SKCOLOR.S};
   ['L','R','W','S'].forEach(k=>s+=line(k,cols[k],1.5));
   const ov=ms.map(m=>({...m,O:overall(m)}));
   const pts=ov.map((m,i)=>m.O==null?null:[x(i),y(m.O),m.O]).filter(Boolean);
-  if(pts.length){s+='<polyline fill="none" stroke="var(--acc)" stroke-width="3" points="'+pts.map(p=>p[0]+','+p[1]).join(' ')+'"/>'+pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="var(--acc)"/><text x="'+p[0]+'" y="'+(p[1]-9)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--acc)">'+p[2]+'</text>').join('')}
+  if(pts.length){s+='<polyline fill="none" stroke="var(--acc)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="'+pts.map(p=>p[0]+','+p[1]).join(' ')+'"/>'+pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="var(--acc)" stroke="var(--card)" stroke-width="2"/><text x="'+p[0]+'" y="'+(p[1]-10)+'" text-anchor="middle" font-weight="700" fill="var(--acc)"'+tf+'>'+p[2]+'</text>').join('')}
   const step=Math.ceil(ms.length/6);
-  ms.forEach((m,i)=>{if(i%step===0||i===ms.length-1)s+='<text x="'+x(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="var(--sub)">'+m.date.slice(5)+'</text>'});
+  ms.forEach((m,i)=>{if(i%step===0||i===ms.length-1)s+='<text x="'+x(i)+'" y="'+(H-8)+'" text-anchor="middle" fill="var(--sub)"'+tf+'>'+m.date.slice(5)+'</text>'});
   s+='</svg><div class="legend"><span><i style="background:var(--acc)"></i>总分</span>'+['L','R','W','S'].map(k=>'<span><i style="background:'+cols[k]+'"></i>'+SK[k]+'</span>').join('')+'<span><i style="background:var(--ok)"></i>目标线</span></div>';
   return s;
 }
 function chartMinutes(){
-  const today=todayStr(),n=14,W=640,H=190,L=30,B=22,Tp=10,goal=S.settings.goal;
+  const today=todayStr(),n=14,W=640,H=200,L=34,B=24,Tp=12,goal=S.settings.goal;
   const days=[];for(let i=n-1;i>=0;i--)days.push(addDays(today,-i));
   const by={};S.logs.forEach(l=>{(by[l.date]=by[l.date]||{})[l.skill]=((by[l.date]||{})[l.skill]||0)+l.min});
   const tot=d=>Object.values(by[d]||{}).reduce((a,b)=>a+b,0);
   const mx=Math.max(goal*1.15,...days.map(tot));
-  const y=v=>Tp+(H-Tp-B)*(1-v/mx),bw=(W-L-6)/n;
+  const y=v=>Tp+(H-Tp-B)*(1-v/mx),bw=(W-L-8)/n;
+  const tf=' font-size="11" font-family="Inter,system-ui,sans-serif" font-variant="tabular-nums"';
   let s='<svg viewBox="0 0 '+W+' '+H+'">';
   s+='<line x1="'+L+'" x2="'+W+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="var(--line)"/>';
-  days.forEach((d,i)=>{let acc=0;const x0=L+i*bw+bw*.15;SKORDER.forEach(k=>{const v=(by[d]||{})[k]||0;if(v){s+='<rect x="'+x0+'" y="'+y(acc+v)+'" width="'+bw*.7+'" height="'+(y(acc)-y(acc+v))+'" fill="'+SKCOLOR[k]+'" rx="2"/>';acc+=v}});
-    if(i%2===(n-1)%2||i===n-1)s+='<text x="'+(x0+bw*.35)+'" y="'+(H-6)+'" text-anchor="middle" font-size="10" fill="var(--sub)">'+d.slice(5)+'</text>'});
-  s+='<line x1="'+L+'" x2="'+W+'" y1="'+y(goal)+'" y2="'+y(goal)+'" stroke="var(--ok)" stroke-dasharray="6 4" stroke-width="2"/><text x="2" y="'+(y(goal)+4)+'" font-size="10" fill="var(--ok)">'+goal+'</text>';
+  days.forEach((d,i)=>{let acc=0;const x0=L+i*bw+bw*.22;const bw2=bw*.56;const cid='b'+i;
+    s+='<rect x="'+x0+'" y="'+y(Math.min(mx,goal))+'" width="'+bw2+'" height="'+(y(0)-y(Math.min(mx,goal)))+'" fill="var(--line)" opacity=".35" rx="3"/>';
+    s+='<clipPath id="'+cid+'"><rect x="'+x0+'" y="'+y(mx)+'" width="'+bw2+'" height="'+(y(0)-y(mx))+'" rx="3"/></clipPath>';
+    SKORDER.forEach(k=>{const v=(by[d]||{})[k]||0;if(v){s+='<rect x="'+x0+'" y="'+y(acc+v)+'" width="'+bw2+'" height="'+(y(acc)-y(acc+v))+'" fill="'+SKCOLOR[k]+'" clip-path="url(#'+cid+')"/>';acc+=v}});
+    if(i%2===(n-1)%2||i===n-1)s+='<text x="'+(x0+bw2/2)+'" y="'+(H-6)+'" text-anchor="middle" fill="var(--sub)"'+tf+'>'+d.slice(5)+'</text>'});
+  s+='<line x1="'+L+'" x2="'+W+'" y1="'+y(goal)+'" y2="'+y(goal)+'" stroke="var(--ok)" stroke-dasharray="5 5" stroke-width="1.5"/><text x="2" y="'+(y(goal)+4)+'" fill="var(--ok)" font-weight="600"'+tf+'>'+goal+'</text>';
   s+='</svg><div class="legend">'+SKORDER.map(k=>'<span><i style="background:'+SKCOLOR[k]+'"></i>'+SK[k]+'</span>').join('')+'<span><i style="background:var(--ok)"></i>每日目标</span></div>';
   return s;
 }
@@ -351,12 +534,12 @@ function viewToday(){
   const mt=mins[viewDate]||0;
   const dl=dayDiff(today,c.examDate);
   const t=S.timer,sk=skillMinutes(viewDate,viewDate);
-  let h='<div class="top"><div><h1>'+(isToday?'今日学习':'学习日 · '+mdw(viewDate))+'</h1><div class="sub">'+mdw(viewDate)+' · '+(dl>0?'距考试 <b>'+dl+'</b> 天':dl===0?'今天考试':'考试已过')+'</div></div>'
-   +'<div class="flex"><button class="sm" data-a="dprev">◀</button>'+(isToday?'':'<button class="sm" data-a="dtoday">回今天</button>')+'<button class="sm" data-a="dnext">▶</button></div></div>';
+  let h='<div class="top"><div><div class="kicker">雅思教练</div><h1>'+(isToday?'今日学习':'学习日 · '+mdw(viewDate))+'</h1><div class="sub">'+mdw(viewDate)+' · '+(dl>0?'距考试 <b>'+dl+'</b> 天':dl===0?'今天考试':'考试已过')+'</div></div>'
+   +'<div class="flex"><button class="icon" data-a="dprev" aria-label="前一天">◀</button>'+(isToday?'':'<button class="sm" data-a="dtoday">回今天</button>')+'<button class="icon" data-a="dnext" aria-label="后一天">▶</button></div></div>';
   h+=bannerHTML();
   if(d){
     const tot=d.tasks.length,done=d.tasks.filter(x=>S.done[x.id]).length;
-    h+='<div class="card"><div class="flex"><span class="badge">'+PHASE[d.phase]+'</span><span class="sub">第 '+(d.i+1)+' / '+genPlan().length+' 天</span><span class="sp"></span><span class="sub">已完成 '+done+' / '+tot+' · 计划 '+dayMin(d)+' 分钟</span></div><div class="hint" style="margin:6px 0 0">'+PHASEDESC[d.phase]+'</div></div>';
+    h+='<div class="card"><div class="flex phase-meta"><span class="badge">'+PHASE[d.phase]+'</span><span class="sub">第 '+(d.i+1)+' / '+genPlan().length+' 天</span><span class="sp"></span><span class="sub meta-end">已完成 '+done+' / '+tot+' · 计划 '+dayMin(d)+' 分钟</span></div><div class="hint" style="margin:8px 0 0">'+PHASEDESC[d.phase]+'</div></div>';
   }
   h+='<div class="card"><div class="flex"><b>已学 '+mt+' / '+c.goal+' 分钟</b><span class="sp"></span><span class="sub">'+(mt>=c.goal?'🎉 今日达标':'还差 '+Math.max(0,c.goal-mt)+' 分钟')+'</span></div>'+bar(mt/c.goal*100,mt>=c.goal?'ok':'')
    +'<div class="legend">'+SKORDER.filter(k=>sk[k]).map(k=>'<span><i style="background:'+SKCOLOR[k]+'"></i>'+SK[k]+' '+sk[k]+'</span>').join('')+(Object.keys(sk).length?'':'<span>今天还没有学习记录</span>')+'</div></div>';
@@ -368,7 +551,7 @@ function viewToday(){
    +'<div class="hint" style="margin-top:8px">计时结束自动把专注分钟记到「'+SK[t.skill]+'」。关闭页面也不会丢，时间按时钟计算。</div></div>';
   h+='<div class="card"><h2>今日任务</h2>';
   if(!d){h+='<div class="sub">'+(viewDate<c.startDate?'计划还没开始（开始日 '+mdw(c.startDate)+'）。':'这一天不在学习计划内。')+'</div>'}
-  else h+=d.tasks.map(x=>'<div class="task'+(S.done[x.id]?' done':'')+'"><input type="checkbox" data-a="chk" data-id="'+x.id+'"'+(S.done[x.id]?' checked':'')+'><div class="sp"><div class="tt">'+chip(x.skill)+esc(x.title)+'</div>'+(x.detail?'<div class="td">'+esc(x.detail)+'</div>':'')+'</div><div style="text-align:right"><div class="tm">'+(x.min?x.min+' 分钟':'')+'</div>'+(x.min?'<button class="sm" data-a="tgo" data-k="'+x.skill+'">▶ 计时</button>':'')+'</div></div>').join('');
+  else h+=d.tasks.map(x=>'<div class="task'+(S.done[x.id]?' done':'')+'"><input type="checkbox" data-a="chk" data-id="'+x.id+'"'+(S.done[x.id]?' checked':'')+'><div class="sp"><div class="tt">'+chip(x.skill)+esc(x.title)+'</div>'+(x.detail?'<div class="td">'+esc(x.detail)+'</div>':'')+(x.min?'<div class="tm-row"><span class="tm">'+x.min+' 分钟</span><button class="sm" data-a="tgo" data-k="'+x.skill+'">计时</button></div>':'')+'</div></div>').join('');
   h+='</div>';
   const todayLogs=S.logs.filter(l=>l.date===viewDate);
   h+='<div class="card"><h2>补录学习时间</h2><div class="hint" style="margin-bottom:8px">没开计时器也可以手动记，记在 '+mdw(viewDate)+'。</div><div class="flex"><select id="mlSkill" style="width:auto">'+SKORDER.map(k=>'<option value="'+k+'">'+SK[k]+'</option>').join('')+'</select><input id="mlMin" type="number" min="1" max="600" placeholder="分钟" style="width:100px"><button class="p" data-a="mladd">记录</button></div>'
@@ -381,12 +564,12 @@ function viewWatch(){
   const [mon,sun]=weekRange(),wc=weekCompletion(),wsk=skillMinutes(mon,sun),wmin=Object.values(wsk).reduce((a,b)=>a+b,0);
   const idx=Math.min(total,Math.max(0,dayDiff(c.startDate,today)+1));
   const b=behind();
-  let h='<h1>学习监督</h1><div class="sub">用数据盯着自己</div>'+bannerHTML();
-  h+='<div class="grid"><div class="stat"><b>'+streak()+' 天</b><span>🔥 连续打卡（每天 ≥ '+c.line+' 分钟）</span></div>'
-   +'<div class="stat"><b>'+mt+' / '+c.goal+'</b><span>今日分钟 / 目标</span>'+bar(mt/c.goal*100,mt>=c.goal?'ok':'')+'</div>'
-   +'<div class="stat"><b>'+(wc.pct==null?'—':wc.pct+'%')+'</b><span>本周任务完成率（截至今天 '+wc.done+'/'+wc.tot+'）</span>'+bar(wc.pct||0)+'</div>'
-   +'<div class="stat"><b>'+(dl>=0?dl+' 天':'已过')+'</b><span>距考试 '+c.examDate+'</span>'+bar(total?idx/total*100:0)+'</div>'
-   +'<div class="stat"><b>'+Math.round(wmin/60*10)/10+' h</b><span>本周累计学习（目标 '+Math.round(c.goal*7/60)+' h）</span>'+bar(wmin/(c.goal*7)*100)+'</div></div>';
+  let h='<div class="kicker">雅思教练</div><h1>学习监督</h1><div class="sub">用数据盯着自己</div>'+bannerHTML();
+  h+='<div class="grid"><div class="stat"><b>'+streak()+' 天</b><span>🔥 连续打卡</span><span class="hint">每天 ≥ '+c.line+' 分钟</span></div>'
+   +'<div class="stat"><b>'+mt+' / '+c.goal+'</b><span>今日分钟</span><span class="hint">目标 '+c.goal+' 分钟</span>'+bar(mt/c.goal*100,mt>=c.goal?'ok':'')+'</div>'
+   +'<div class="stat"><b>'+(wc.pct==null?'—':wc.pct+'%')+'</b><span>本周完成率</span><span class="hint">'+wc.done+' / '+wc.tot+' 项</span>'+bar(wc.pct||0)+'</div>'
+   +'<div class="stat"><b>'+(dl>=0?dl+' 天':'已过')+'</b><span>距考试</span><span class="hint">'+c.examDate+'</span>'+bar(total?idx/total*100:0)+'</div>'
+   +'<div class="stat"><b>'+Math.round(wmin/60*10)/10+' h</b><span>本周累计</span><span class="hint">目标 '+Math.round(c.goal*7/60)+' 小时</span>'+bar(wmin/(c.goal*7)*100)+'</div></div>';
   h+='<div class="card"><h2>近 14 天学习分钟</h2>'+chartMinutes()+'</div>';
   if(b.days.length)h+='<div class="card"><h2>落后的任务</h2>'+b.days.slice(-7).map(x=>'<div class="dayrow" data-a="goday" data-d="'+x.date+'"><span>'+mdw(x.date)+'</span><span>'+x.n+' 项 · '+x.min+' 分钟 →去补</span></div>').join('')+(b.days.length>7?'<div class="hint">仅显示最近 7 天，共 '+b.days.length+' 天有未完成。</div>':'')+'</div>';
   // skill level vs target
@@ -402,7 +585,7 @@ function viewWatch(){
 }
 function viewPlan(){
   const c=S.settings,today=todayStr(),days=genPlan();
-  let h='<h1>学习计划</h1><div class="sub">'+c.startDate+' → '+c.examDate+' · 共 '+days.length+' 天 · '+(c.module==='A'?'学术类 Academic':'培训类 General')+' · 目标 '+c.target+'</div>';
+  let h='<div class="kicker">雅思教练</div><h1>学习计划</h1><div class="sub">'+c.startDate+' → '+c.examDate+' · 共 '+days.length+' 天 · '+(c.module==='A'?'学术类 Academic':'培训类 General')+' · 目标 '+c.target+'</div>';
   if(!days.length)return h+'<div class="banner bad">考试日期早于开始日期，请到「设置」修改。</div>';
   const phs=['diag','build','sprint','final','exam'];
   h+='<div class="card">'+phs.map(p=>{const ds=days.filter(d=>d.phase===p);if(!ds.length)return'';return '<div style="margin:8px 0"><div class="flex"><span class="badge">'+PHASE[p]+'</span><b>'+ds[0].date.slice(5)+(ds.length>1?' ～ '+ds[ds.length-1].date.slice(5):'')+'</b><span class="sub">'+ds.length+' 天</span></div><div class="hint">'+PHASEDESC[p]+'</div></div>'}).join('')+'</div>';
@@ -419,7 +602,7 @@ function viewPlan(){
 function viewSettings(){
   const c=S.settings;
   const b=k=>'<div><label>'+SK[k]+' 当前水平</label><input type="number" step="0.5" min="0" max="9" data-s="base.'+k+'" value="'+c.base[k]+'"></div>';
-  return '<h1>设置</h1><div class="sub">修改后计划会自动重新生成；已勾选的任务按日期保留</div>'
+  return '<div class="kicker">雅思教练</div><h1>设置</h1><div class="sub">修改后计划会自动重新生成；已勾选的任务按日期保留</div>'
   +'<div class="card"><h2>考试与目标</h2><div class="row"><div><label>考试日期</label><input type="date" data-s="examDate" value="'+c.examDate+'"></div><div><label>计划开始日</label><input type="date" data-s="startDate" value="'+c.startDate+'"></div><div><label>目标总分</label><input type="number" step="0.5" min="4" max="9" data-s="target" value="'+c.target+'"></div><div><label>考试类型</label><select data-s="module"><option value="A"'+(c.module==='A'?' selected':'')+'>学术类 Academic</option><option value="G"'+(c.module==='G'?' selected':'')+'>培训类 General</option></select></div></div>'
   +'<div class="hint">目标分数请以目标院校/签证（如澳洲方向）官网当前要求为准，分项最低分也要留意。</div></div>'
   +'<div class="card"><h2>当前水平（估计，诊断后再改）</h2><div class="row">'+['L','R','W','S'].map(b).join('')+'</div><div class="hint">离目标越远的科目，分项强化阶段每天分到的时间越多。</div></div>'
@@ -432,7 +615,8 @@ function render(){
   const app=document.getElementById('app');
   const st=window.scrollY;
   app.innerHTML=view==='today'?viewToday():view==='watch'?viewWatch():view==='plan'?viewPlan():viewSettings();
-  document.getElementById('nav').innerHTML=[['today','📝','今日'],['watch','📊','监督'],['plan','🗓️','计划'],['settings','⚙️','设置']].map(([k,i,n])=>'<button class="'+(view===k?'on':'')+'" data-a="nav" data-k="'+k+'"><span class="i">'+i+'</span>'+n+'</button>').join('');
+  const ICO={today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 3.5v-1.5M16 3.5v-1.5M4 8h16M8 12.5l1.6 1.6L13.5 10"/></svg>',watch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V12"/><path d="M9 19V6"/><path d="M14 19V10"/><path d="M19 19V8"/></svg>',plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M8 3v3M16 3v3M3.5 9h17M8 13h3M8 17h8"/></svg>',settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3.5l1.2 2.1 2.4.3 1.5 1.9-.5 2.4 1.5 1.8-1.5 1.8.5 2.4-1.5 1.9-2.4.3L12 20.5l-1.2-2.1-2.4-.3-1.5-1.9.5-2.4L6 12l1.5-1.8-.5-2.4 1.5-1.9 2.4-.3L12 3.5z"/></svg>'};
+  document.getElementById('nav').innerHTML='<div class="brand"><span class="logo">雅</span>雅思教练</div><div class="tabs">'+[['today','今日'],['watch','监督'],['plan','计划'],['settings','设置']].map(([k,n])=>'<button class="'+(view===k?'on':'')+'" data-a="nav" data-k="'+k+'"><span class="i">'+ICO[k]+'</span>'+n+'</button>').join('')+'</div>';
   if(view==='watch')updateOv();
   window.scrollTo(0,st);
 }
