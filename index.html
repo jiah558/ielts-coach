@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<title>雅思教练 · IELTS Coach</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--text:#1d2433;--sub:#6b7487;--line:#e4e7ee;--acc:#4f46e5;--acc2:#eef0ff;--ok:#16a06a;--warn:#d98a00;--bad:#dc3d43;--okbg:#e6f6ee;--warnbg:#fff4dc;--badbg:#fde8e9;--infobg:#e9f0ff}
+@media(prefers-color-scheme:dark){:root{--bg:#10131a;--card:#181c26;--text:#e8ebf2;--sub:#98a1b5;--line:#2a3040;--acc:#8b86ff;--acc2:#23264a;--ok:#3ccf91;--warn:#f5b73d;--bad:#ff6b70;--okbg:#14352a;--warnbg:#3a2f12;--badbg:#3d1c1f;--infobg:#1b2a4a}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);padding-bottom:84px}
+.wrap{max-width:860px;margin:0 auto;padding:14px}
+h1{font-size:19px;margin:6px 0 2px}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:12px 0 6px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sub{color:var(--sub);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{display:block;font-size:24px;line-height:1.2}.stat span{font-size:12px;color:var(--sub)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:6px;transition:width .3s}
+.bar.ok i{background:var(--ok)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav button{flex:1;max-width:200px;border:0;background:none;color:var(--sub);padding:9px 4px 8px;font-size:12px;cursor:pointer}
+nav button .i{display:block;font-size:20px}nav button.on{color:var(--acc);font-weight:600}
+button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:7px 12px;cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+button.sm{padding:3px 9px;font-size:12px}button.danger{color:var(--bad)}
+button:disabled{opacity:.5}
+input,select,textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:7px 9px;width:100%}
+label{display:block;font-size:13px;color:var(--sub);margin-bottom:3px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:10px}
+.banner{border-radius:12px;padding:11px 14px;margin:12px 0;font-size:14px}
+.banner.ok{background:var(--okbg);color:var(--ok)}.banner.warn{background:var(--warnbg);color:var(--warn)}.banner.bad{background:var(--badbg);color:var(--bad)}.banner.info{background:var(--infobg);color:var(--acc)}
+.banner ul{margin:4px 0 0;padding-left:18px}.banner b{font-weight:700}
+.chip{display:inline-block;font-size:11px;color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.task{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.task:first-child{border-top:0}
+.task input[type=checkbox]{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--ok)}
+.task.done .tt{text-decoration:line-through;color:var(--sub)}
+.tt{font-weight:600}.td{font-size:13px;color:var(--sub);margin-top:2px}
+.tm{font-size:12px;color:var(--sub);white-space:nowrap}
+.timer{text-align:center}.clock{font-size:54px;font-weight:700;letter-spacing:2px;font-variant-numeric:tabular-nums;margin:6px 0}
+.pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.pill{border-radius:99px;padding:4px 12px;font-size:13px}.pill.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.badge{display:inline-block;background:var(--acc2);color:var(--acc);border-radius:8px;padding:1px 9px;font-size:12px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:center;padding:6px 3px;border-bottom:1px solid var(--line)}th{color:var(--sub);font-weight:500}
+details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:600}
+.dayrow{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px dashed var(--line);font-size:13px;cursor:pointer}
+.dayrow.today{background:var(--acc2);border-radius:8px;padding:6px 8px}
+svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-top:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+.hint{font-size:12px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav id="nav"></nav>
+<input type="file" id="file" accept="application/json,.json" hidden>
+<script>
+"use strict";
+const SK={L:'听力',S:'口语',R:'阅读',W:'写作',V:'词汇',X:'复盘'};
+const SKORDER=['L','S','R','W','V','X'];
+const SKCOLOR={L:'#4f8cff',S:'#f5a524',R:'#22b07d',W:'#e5484d',V:'#8e6cf0',X:'#8b95a5'};
+const KEY='ielts-coach-v1';
+const PHASE={diag:'诊断期',build:'分项强化',sprint:'套题冲刺',final:'考前调整',exam:'考试日'};
+const PHASEDESC={
+ diag:'摸清底：整套听读、写作小/大作文、口语 Part 1-3 各做一遍，估分并确定最弱项。',
+ build:'按题型逐项突破：每天听/读/写/说/词汇都练，基线越低的科目分到的时间越多；每周日做周复盘。',
+ sprint:'整套限时：隔天一次听+读+大作文全真套题，另一天练小作文、口语整套和听读专项；模考成绩记入「监督」。',
+ final:'降强度保状态：回看错题和范文，高频话题口语热身，词汇复习；考前一天只做轻量热身和备考清单。',
+ exam:'带齐证件，提前到场，放松发挥。'};
+/* ---------- date helpers ---------- */
+const p2=n=>String(n).padStart(2,'0');
+const fmt=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const todayStr=()=>fmt(new Date());
+const dayDiff=(a,b)=>Math.round((Date.UTC(...b.split('-').map((x,i)=>i==1?x-1:+x))-Date.UTC(...a.split('-').map((x,i)=>i==1?x-1:+x)))/864e5);
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return fmt(d)};
+const WD=['周日','周一','周二','周三','周四','周五','周六'];
+const mdw=s=>{const d=parse(s);return (d.getMonth()+1)+'月'+d.getDate()+'日 '+WD[d.getDay()]};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- state ---------- */
+function defaults(){return{v:1,settings:{examDate:'2027-01-09',startDate:todayStr(),target:7,module:'A',goal:180,line:120,focus:25,brk:5,base:{L:5.5,R:6,W:5.5,S:5.5}},done:{},logs:[],mocks:[],timer:{mode:'focus',skill:'R',running:false,endAt:0,remain:25*60000},lastExport:0,created:Date.now()}}
+function migrate(r){const d=defaults();return{...d,...r,settings:{...d.settings,...r.settings,base:{...d.settings.base,...((r.settings||{}).base||{})}},timer:{...d.timer,...(r.timer||{})}}}
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.settings)return migrate(r)}catch(e){}return defaults()}
+let S=load();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let view=(location.hash||'#today').slice(1);if(!['today','watch','plan','settings'].includes(view))view='today';
+let viewDate=todayStr();
+/* ---------- IELTS rounding ---------- */
+const ieltsRound=avg=>Math.floor(avg*2+0.5)/2;
+const overall=m=>{const v=['L','R','W','S'].map(k=>m[k]);if(v.some(x=>x==null||isNaN(x)))return null;return ieltsRound(v.reduce((a,b)=>a+b,0)/4)};
+/* ---------- plan generator ---------- */
+let planCache={key:'',days:[]};
+function alloc(budget,mods){
+  const c=S.settings,ks=['L','R','W','S'];
+  const gap=k=>Math.max(0,c.target-c.base[k]);
+  const mean=ks.reduce((a,k)=>a+gap(k),0)/4;
+  const b0={L:40,R:50,W:40,S:30};
+  const w={};let tot=0;
+  ks.forEach(k=>{w[k]=b0[k]*Math.min(1.4,Math.max(0.7,1+0.25*(gap(k)-mean)))*((mods&&mods[k])||1);tot+=w[k]});
+  const m={};let sum=0;
+  ks.forEach(k=>{m[k]=Math.max(5,Math.round(budget*w[k]/tot/5)*5);sum+=m[k]});
+  let worst=ks.slice().sort((a,b)=>gap(b)-gap(a))[0];
+  m[worst]=Math.max(5,m[worst]+(budget-sum));
+  return m;
+}
+const LFOC=['填空题：拼写、数字、地址要准确','地图/平面图题：抓方位词、先看图再听','讨论题：留意说话人观点转折与同义替换','讲座填空：先预判词性，抓信号词'];
+const RFOC=['判断题 T/F/NG','标题匹配 Matching Headings','句子/笔记填空','单选/多选题','信息配对 Matching Information','摘要/流程图填空','观点/人名配对'];
+const T1A=['折线图 Line graph','柱状图 Bar chart','饼图 Pie chart','表格 Table','流程图 Process','地图 Map','混合图 Mixed charts'];
+const T1G=['投诉信（半正式）','咨询/请求信（正式）','邀请朋友（非正式）','感谢信（非正式）','建议/推荐信（半正式）','道歉/解释信（半正式）'];
+const T2T=['观点讨论 Discuss both views','同意与否 Agree or disagree','优缺点 Advantages & disadvantages','原因与解决 Problem & solution','双问题 Two-part question'];
+const T2P=['教育','科技与社交媒体','环境与气候','工作与职业','健康与饮食','政府与公共支出','文化与全球化','犯罪与惩罚','城市与交通','广告与消费'];
+const SP1=['家乡 Hometown','工作与学习 Work/Studies','住所 Accommodation','食物 Food','爱好 Hobbies','运动 Sport','旅行 Travel','手机与科技','天气 Weather','阅读 Reading','朋友 Friends','日常作息 Daily routine'];
+const SP2=['一次难忘的旅行','一位你敬佩的人','一件你很喜欢的物品','一次你帮助别人的经历','一个你想去的地方','一次学到新技能的经历','一本书或一部电影','一次庆典或活动','一次等待的经历','一个让你放松的地方'];
+const VTH=['教育','环境','科技','健康','工作与职业','城市与交通','文化与艺术','社会与犯罪','经济与商业','旅游','媒体与广告','人际与家庭'];
+function makeTasks(ph,k,date,i){
+  const c=S.settings,G=c.module==='G';
+  const sc=m=>Math.max(5,Math.round(m*c.goal/180/5)*5);
+  const T=[];let n=0;
+  const add=(skill,min,title,detail)=>T.push({id:date+':'+(n++),skill,min,title,detail});
+  const cam=t=>{t=((t%24)+24)%24;return '剑桥雅思 '+(14+Math.floor(t/4))+' Test '+(t%4+1)+(G?'（培训类）':'')};
+  const unit=G?'Section':'Passage';
+  const t1=j=>G?T1G[j%T1G.length]:T1A[j%T1A.length];
+  const t1d=G?'20 分钟内写 ≥150 词；三个要点都要写到，语气（正式/半正式/非正式）要统一。':'20 分钟内写 ≥150 词；先写概述 overview，挑重点比较，不写个人观点。';
+  const t2d='5 分钟列提纲 + 35 分钟成文 ≥250 词；结构：引言-主体段1-主体段2-结论。';
+  if(ph==='diag'){
+    if(k===0){
+      add('L',sc(40),'听力诊断 · '+cam(0)+' 整套','30 分钟听 + 10 分钟誊写答案。按题型统计错题，估算分数。');
+      add('R',sc(60),'阅读诊断 · '+cam(0)+' 整套','60 分钟三篇，严格计时。标出超时的篇目和错得多的题型。');
+      add('S',sc(20),'口语诊断 · Part 1 录音','手机录音回答 Part 1 约 10 题，回听找出停顿、重复和语法问题。');
+      add('V',sc(20),'词汇摸底','把 CET-4/考研词汇里不熟的学术词挑出来，建立自己的词汇本。');
+      add('X',sc(40),'复盘 · 听读估分','估算听力、阅读分数，到「监督 → 模考记录」录入，作为起点。整理错题本模板。');
+    }else if(k===1){
+      add('W',sc(25),'写作诊断 · 小作文 Task 1（'+t1(0)+'）',t1d);
+      add('W',sc(45),'写作诊断 · 大作文 Task 2（'+T2T[0]+'）',t2d);
+      add('S',sc(40),'口语诊断 · Part 1-3 完整录音','完整模拟 11–14 分钟，录音后回听。');
+      add('L',sc(20),'听力 · 精听 Section 1 错题','把错题段落逐句听写，找出没听出来的原因（连读/数字/拼写）。');
+      add('V',sc(20),'词汇 · 学术词 30 个','学习 30 个学术常用词，造句 5 个。');
+      add('X',sc(30),'复盘 · 写作自评','对照任务回应、连贯衔接、词汇、语法四项标准自评，列出自己最常犯的 3 个错误。');
+    }else{
+      add('X',sc(40),'汇总诊断 → 校准基线','到「设置」里更新听/读/写/说各项的当前水平；系统会给较弱的科目分配更多时间。写下最想补的 3 个弱点。');
+      add('L',sc(30),'听力 · '+cam(1)+' Section 1-2','限时做完，对答案，标出同义替换。');
+      add('R',sc(35),'阅读 · '+cam(7)+' '+unit+' 1','20 分钟限时，复盘定位句。');
+      add('W',sc(25),'写作 · 学习 Task 1 范文结构','分析 2 篇范文：段落分工、常用句型、数据描述动词。');
+      add('S',sc(25),'口语 · Part 1 高频话题 6 个','每题 2–3 句，答案要有回答+原因/例子。');
+      add('V',sc(25),'词汇 · 主题词块 30 个','按主题学习 30 个词块并复习前几天的词。');
+    }
+  }else if(ph==='build'){
+    const sun=parse(date).getDay()===0;
+    const Vm=sun?sc(10):sc(20),Xm=sun?sc(30):0;
+    const w2=k%2===1;
+    const m=alloc(Math.round(c.goal/5)*5-Vm-Xm,{W:w2?1.4:0.8});
+    const sec=k%4;
+    const split=(x,r)=>{const a=Math.max(5,Math.round(x*r/5)*5);return[a,Math.max(5,x-a)]};
+    let [a,b]=split(m.L,0.65);
+    add('L',a,'听力 · '+cam(k)+' Section '+(sec+1),'本节重点：'+LFOC[sec]+'。限时完成 → 对答案 → 标出定位句与同义替换。');
+    add('L',b,'听力 · 精听错题','错题段落逐句听写再跟读，记录没听出的原因。');
+    [a,b]=split(m.R,0.6);
+    add('R',a,'阅读 · '+cam(k+6)+' '+unit+' '+(k%3+1),'题型重点：'+RFOC[k%RFOC.length]+'。20 分钟限时一篇 → 对答案。');
+    add('R',b,'阅读 · 精读复盘','拆 3 个长难句；整理同义替换；记录错题原因；摘 5 个生词进词汇本。');
+    if(!w2){
+      [a,b]=split(m.W,0.65);
+      add('W',a,'写作 Task 1 · '+t1(k>>1),t1d);
+      add('W',b,'写作 · 对照范文修改','对照范文改写一段，积累 5 个句型。');
+    }else{
+      [a,b]=split(m.W,0.75);
+      const q=k>>1;
+      add('W',a,'写作 Task 2 · '+T2T[q%5]+' · '+T2P[q%10],t2d);
+      add('W',b,'写作 · 自评与改写','按四项标准自评，改写引言或一个主体段，抄 5 句好句。');
+    }
+    const q=k;
+    add('S',m.S,'口语 · Part 1「'+SP1[q%SP1.length]+'」+ Part 2 描述'+SP2[q%SP2.length]+' + Part 3 追问','Part 1 每题 2–3 句；Part 2 准备 1 分钟、讲 1.5–2 分钟并录音；Part 3 答案用 观点-原因-例子。回听找停顿、重复和语法错。');
+    add('V',Vm,'词汇 · '+VTH[k%VTH.length]+'主题 30 个词块','学 30 个主题词/搭配，造 5 个例句，并复习前两天的词。');
+    if(sun)add('X',Xm,'周复盘','整理本周错题本；写下本周最弱项和下周要调整的一件事；到「监督」页看看进度和趋势。');
+  }else if(ph==='sprint'){
+    if(k%2===0){
+      const mi=k/2,t=23-mi;
+      add('L',sc(40),'全真套题 · 听力 '+cam(t),'一次听完不暂停：30 分钟听 + 10 分钟誊写。');
+      add('R',sc(60),'全真套题 · 阅读 '+cam(t),'60 分钟三篇，不超时。');
+      add('W',sc(45),'全真套题 · 大作文 Task 2（'+T2T[mi%5]+' · '+T2P[(mi+3)%10]+'）','40–45 分钟限时 ≥250 词。');
+      add('X',sc(25),'复盘 · 录入模考分数','对答案估分，到「监督 → 模考记录」录入；归类错因。');
+      add('V',sc(10),'词汇 · 高频词复习','复习本周易忘词。');
+    }else{
+      const q=(k-1)/2;
+      add('W',sc(25),'写作 Task 1 · '+t1(q+3),t1d);
+      add('W',sc(45),'写作 Task 2 · '+T2T[(q+2)%5]+' · '+T2P[(q+6)%10],t2d);
+      add('S',sc(35),'口语整套模考 · Part 1「'+SP1[(q+4)%SP1.length]+'」+ Part 2 描述'+SP2[(q+5)%SP2.length],'Part 1-3 完整 11–14 分钟并录音，再自评流利度、词汇、语法、发音。');
+      add('L',sc(25),'听力专项 · '+cam(q+9)+' Section '+(q%2?4:3),'Section 3/4 是失分重灾区，限时做并精听错题。');
+      add('R',sc(25),'阅读专项 · '+cam(q+13)+' '+unit+' 3','最难一篇，20 分钟限时。');
+      add('V',sc(15),'词汇 · 写作/口语话题词','整理本周作文与口语里用到的好词好句。');
+      add('X',sc(10),'复盘 · 错题本','更新错题本，圈出重复犯错的类型。');
+    }
+  }else if(ph==='final'){
+    const last=k===arguments[4]-1;
+    if(!last){
+      add('L',sc(20),'听力 · 一个 Section 保持手感','不看答案连续做，只为保持节奏。');
+      add('R',sc(25),'阅读 · 一篇限时','只做 1 篇，别再大量刷新题。');
+      add('W',sc(30),'写作 · 回看自己的作文与范文','复习错误清单，背熟自己的开头/结尾和过渡句。');
+      add('S',sc(30),'口语 · 高频话题热身','Part 2 计时 3 个话题，Part 1 过一遍你的素材。');
+      add('V',sc(15),'词汇 · 复习本','只复习，不再扩新词。');
+      add('X',sc(20),'备考清单','确认考点、时间、证件；调整作息，避免熬夜。');
+    }else{
+      add('S',sc(15),'口语 · 轻松热身','讲 2 个话题，找找感觉就好。');
+      add('W',sc(15),'写作 · 浏览句型与错误清单','只看不写。');
+      add('V',sc(15),'词汇 · 快速过一遍','');
+      add('X',sc(15),'备考清单 · 明天要考','证件（护照/身份证，与报名一致）、考场路线与到达时间、文具、早睡，别熬夜。');
+    }
+  }else{
+    add('X',0,'考试日 · 带齐证件，提前到场','祝考试顺利！考后可把回忆的分数记进模考记录。');
+  }
+  return T;
+}
+function genPlan(){
+  const c=S.settings;
+  const key=[c.startDate,c.examDate,c.target,c.module,c.goal,JSON.stringify(c.base)].join('|');
+  if(planCache.key===key)return planCache.days;
+  const N=dayDiff(c.startDate,c.examDate)+1,days=[];
+  if(N>=1){
+    const study=N-1;
+    const pre=Math.min(5,Math.floor(study/4));
+    const diag=study>=14?3:(study>=7?2:(study>=3?1:0));
+    const rest=Math.max(0,study-pre-diag);
+    const sprint=Math.round(rest*0.42),build=rest-sprint;
+    const segs=[['diag',diag],['build',build],['sprint',sprint],['final',pre],['exam',1]];
+    let i=0;
+    segs.forEach(([ph,len])=>{for(let k=0;k<len;k++,i++){const date=addDays(c.startDate,i);days.push({date,i,phase:ph,k,tasks:makeTasks(ph,k,date,i,len)})}});
+  }
+  planCache={key,days};return days;
+}
+const dayOf=ds=>genPlan().find(d=>d.date===ds);
+const dayMin=d=>d?d.tasks.reduce((a,t)=>a+t.min,0):0;
+/* ---------- stats ---------- */
+function minutesByDate(){const m={};S.logs.forEach(l=>{m[l.date]=(m[l.date]||0)+l.min});return m}
+function skillMinutes(from,to){const m={};S.logs.forEach(l=>{if(l.date>=from&&l.date<=to)m[l.skill]=(m[l.skill]||0)+l.min});return m}
+function streak(){
+  const m=minutesByDate(),line=S.settings.line;let d=todayStr();
+  if((m[d]||0)<line)d=addDays(d,-1);
+  let n=0;while((m[d]||0)>=line){n++;d=addDays(d,-1)}return n;
+}
+function weekRange(){const t=parse(todayStr());const off=(t.getDay()+6)%7;const mon=addDays(todayStr(),-off);return[mon,addDays(mon,6)]}
+function weekCompletion(){
+  const [mon]=weekRange(),today=todayStr();let tot=0,done=0;
+  genPlan().forEach(d=>{if(d.date>=mon&&d.date<=today)d.tasks.forEach(t=>{tot++;if(S.done[t.id])done++})});
+  return{tot,done,pct:tot?Math.round(done/tot*100):null};
+}
+function behind(){
+  const today=todayStr(),res=[];let min=0,cnt=0;
+  genPlan().forEach(d=>{if(d.date<today){const miss=d.tasks.filter(t=>!S.done[t.id]&&t.min>0);if(miss.length){const mm=miss.reduce((a,t)=>a+t.min,0);res.push({date:d.date,n:miss.length,min:mm});min+=mm;cnt+=miss.length}}});
+  return{days:res,min,cnt};
+}
+/* ---------- timer ---------- */
+const tDur=()=>(S.timer.mode==='focus'?S.settings.focus:S.settings.brk)*60000;
+const tRemain=()=>S.timer.running?Math.max(0,S.timer.endAt-Date.now()):S.timer.remain;
+function addLog(skill,min,date,src){S.logs.push({id:Date.now()+''+Math.floor(Math.random()*1000),date:date||todayStr(),skill,min,src:src||'timer',ts:Date.now()})}
+function tStart(){const t=S.timer;if(t.running)return;t.running=true;t.endAt=Date.now()+t.remain;save();ensureAudio();render()}
+function tPause(){const t=S.timer;if(!t.running)return;t.remain=tRemain();t.running=false;save();render()}
+function tReset(){const t=S.timer;t.mode='focus';t.running=false;t.remain=tDur();save();render()}
+function tFinish(){
+  const t=S.timer;if(t.mode!=='focus'){tReset();return}
+  const el=Math.round((tDur()-tRemain())/60000);
+  if(el>=1){addLog(t.skill,el,todayStr());toast('已记录 '+SK[t.skill]+' '+el+' 分钟')}
+  t.mode='focus';t.running=false;t.remain=tDur();save();render();
+}
+function tComplete(){
+  const t=S.timer;
+  if(t.mode==='focus'){addLog(t.skill,S.settings.focus,todayStr());t.mode='break';t.remain=S.settings.brk*60000;t.running=S.settings.brk>0;t.endAt=Date.now()+t.remain;notify('专注完成 🎉','已记录 '+S.settings.focus+' 分钟'+SK[t.skill]+'，休息一下');}
+  else{t.mode='focus';t.running=false;t.remain=S.settings.focus*60000;notify('休息结束','准备开始下一个专注');}
+  save();render();
+}
+let actx=null;
+function ensureAudio(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}}
+function beep(){try{ensureAudio();[0,0.25,0.5].forEach(o=>{const os=actx.createOscillator(),g=actx.createGain();os.frequency.value=880;g.gain.value=.15;os.connect(g);g.connect(actx.destination);os.start(actx.currentTime+o);os.stop(actx.currentTime+o+.15)})}catch(e){}}
+function notify(t,b){beep();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}try{if('Notification' in window&&Notification.permission==='granted')new Notification(t,{body:b})}catch(e){}toast(t+' '+b)}
+function toast(msg){let e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:99px;font-size:14px;z-index:99;max-width:90%;text-align:center';document.body.appendChild(e)}e.textContent=msg;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3200)}
+const clockStr=ms=>{const s=Math.ceil(ms/1000);return p2(Math.floor(s/60))+':'+p2(s%60)};
+setInterval(()=>{
+  const t=S.timer;
+  if(t.running&&tRemain()<=0){tComplete();return}
+  const e=document.getElementById('clock');if(e){e.textContent=clockStr(tRemain());document.title=(t.running?clockStr(tRemain())+' · ':'')+'雅思教练'}
+},500);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+/* ---------- charts ---------- */
+function chartMocks(){
+  const ms=S.mocks.slice().sort((a,b)=>a.date<b.date?-1:1);
+  if(!ms.length)return '<div class="hint">还没有模考记录。做完套题后在下面录入，这里会画出趋势。</div>';
+  const W=640,H=250,L=34,R=12,Tp=12,B=26,tgt=S.settings.target;
+  const lo=3.5,hi=9;const x=i=>ms.length===1?(L+W-R)/2:L+(W-L-R)*i/(ms.length-1);const y=v=>Tp+(H-Tp-B)*(1-(v-lo)/(hi-lo));
+  let s='<svg viewBox="0 0 '+W+' '+H+'">';
+  for(let v=4;v<=9;v++)s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="4" y="'+(y(v)+4)+'" font-size="11" fill="var(--sub)">'+v+'</text>';
+  s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(tgt)+'" y2="'+y(tgt)+'" stroke="var(--ok)" stroke-dasharray="6 4" stroke-width="2"/><text x="'+(W-R-4)+'" y="'+(y(tgt)-5)+'" text-anchor="end" font-size="11" fill="var(--ok)">目标 '+tgt+'</text>';
+  const line=(k,col,w)=>{const pts=ms.map((m,i)=>m[k]==null?null:[x(i),y(m[k])]).filter(Boolean);if(!pts.length)return'';return '<polyline fill="none" stroke="'+col+'" stroke-width="'+w+'" opacity="'+(k==='O'?1:.7)+'" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>'+pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(k==='O'?4.5:2.5)+'" fill="'+col+'"/>').join('')};
+  const cols={L:SKCOLOR.L,R:SKCOLOR.R,W:SKCOLOR.W,S:SKCOLOR.S};
+  ['L','R','W','S'].forEach(k=>s+=line(k,cols[k],1.5));
+  const ov=ms.map(m=>({...m,O:overall(m)}));
+  const pts=ov.map((m,i)=>m.O==null?null:[x(i),y(m.O),m.O]).filter(Boolean);
+  if(pts.length){s+='<polyline fill="none" stroke="var(--acc)" stroke-width="3" points="'+pts.map(p=>p[0]+','+p[1]).join(' ')+'"/>'+pts.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="var(--acc)"/><text x="'+p[0]+'" y="'+(p[1]-9)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--acc)">'+p[2]+'</text>').join('')}
+  const step=Math.ceil(ms.length/6);
+  ms.forEach((m,i)=>{if(i%step===0||i===ms.length-1)s+='<text x="'+x(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="var(--sub)">'+m.date.slice(5)+'</text>'});
+  s+='</svg><div class="legend"><span><i style="background:var(--acc)"></i>总分</span>'+['L','R','W','S'].map(k=>'<span><i style="background:'+cols[k]+'"></i>'+SK[k]+'</span>').join('')+'<span><i style="background:var(--ok)"></i>目标线</span></div>';
+  return s;
+}
+function chartMinutes(){
+  const today=todayStr(),n=14,W=640,H=190,L=30,B=22,Tp=10,goal=S.settings.goal;
+  const days=[];for(let i=n-1;i>=0;i--)days.push(addDays(today,-i));
+  const by={};S.logs.forEach(l=>{(by[l.date]=by[l.date]||{})[l.skill]=((by[l.date]||{})[l.skill]||0)+l.min});
+  const tot=d=>Object.values(by[d]||{}).reduce((a,b)=>a+b,0);
+  const mx=Math.max(goal*1.15,...days.map(tot));
+  const y=v=>Tp+(H-Tp-B)*(1-v/mx),bw=(W-L-6)/n;
+  let s='<svg viewBox="0 0 '+W+' '+H+'">';
+  s+='<line x1="'+L+'" x2="'+W+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="var(--line)"/>';
+  days.forEach((d,i)=>{let acc=0;const x0=L+i*bw+bw*.15;SKORDER.forEach(k=>{const v=(by[d]||{})[k]||0;if(v){s+='<rect x="'+x0+'" y="'+y(acc+v)+'" width="'+bw*.7+'" height="'+(y(acc)-y(acc+v))+'" fill="'+SKCOLOR[k]+'" rx="2"/>';acc+=v}});
+    if(i%2===(n-1)%2||i===n-1)s+='<text x="'+(x0+bw*.35)+'" y="'+(H-6)+'" text-anchor="middle" font-size="10" fill="var(--sub)">'+d.slice(5)+'</text>'});
+  s+='<line x1="'+L+'" x2="'+W+'" y1="'+y(goal)+'" y2="'+y(goal)+'" stroke="var(--ok)" stroke-dasharray="6 4" stroke-width="2"/><text x="2" y="'+(y(goal)+4)+'" font-size="10" fill="var(--ok)">'+goal+'</text>';
+  s+='</svg><div class="legend">'+SKORDER.map(k=>'<span><i style="background:'+SKCOLOR[k]+'"></i>'+SK[k]+'</span>').join('')+'<span><i style="background:var(--ok)"></i>每日目标</span></div>';
+  return s;
+}
+/* ---------- views ---------- */
+const chip=k=>'<span class="chip" style="background:'+SKCOLOR[k]+'">'+SK[k]+'</span>';
+const bar=(p,cls)=>'<div class="bar '+(cls||'')+'"><i style="width:'+Math.min(100,Math.max(0,p))+'%"></i></div>';
+function bannerHTML(){
+  const c=S.settings,today=todayStr(),days=genPlan();
+  if(!days.length)return '<div class="banner bad"><b>考试日期早于计划开始日期</b>，请到「设置」里修改。</div>';
+  const L=[];let lvl='ok';
+  const bump=l=>{const o={ok:0,info:0,warn:1,bad:2};if(o[l]>o[lvl])lvl=l};
+  if(today<c.startDate){return '<div class="banner info">计划将在 <b>'+mdw(c.startDate)+'</b> 开始。可以先到「设置」校准各项基线。</div>'}
+  if(today>c.examDate){return '<div class="banner info">考试日期已过。可以到「监督」查看总结，或在「设置」里修改新的考试日期。</div>'}
+  const b=behind();
+  if(b.min>=360){bump('bad');L.push('已落后 <b>'+b.cnt+' 项任务（约 '+Math.round(b.min/60*10)/10+' 小时）</b>，建议今天先补最近两天的，再做今天的。')}
+  else if(b.min>0){bump('warn');L.push('有 <b>'+b.cnt+' 项任务（约 '+b.min+' 分钟）</b>没做完，抽空补上。')}
+  const y=addDays(today,-1);
+  if(y>=c.startDate){const my=minutesByDate()[y]||0;if(my===0){bump('bad');L.push('昨天没有学习记录。今天一定要开个头。')}else if(my<c.line){bump('warn');L.push('昨天只学了 '+my+' 分钟，低于打卡线 '+c.line+' 分钟。')}}
+  const mt=minutesByDate()[today]||0,h=new Date().getHours();
+  if(h>=20&&mt<c.goal){bump(mt<c.line?'warn':lvl==='ok'?'info':lvl);L.push('今天还差 <b>'+Math.max(0,c.goal-mt)+' 分钟</b>达到 '+c.goal+' 分钟的目标。')}
+  const dl=dayDiff(today,c.examDate);
+  const dd=dayOf(today);
+  if(dd&&(dd.phase==='sprint'||dd.phase==='final')&&dd.i>0){const last=S.mocks.slice().sort((a,b)=>a.date<b.date?1:-1)[0];if(!last||dayDiff(last.date,today)>7){bump('warn');L.push('已经进入套题阶段，但最近 7 天没有模考记录，请在「监督」里录入成绩。')}}
+  const lm=S.mocks.map(m=>overall(m)).filter(v=>v!=null);
+  if(lm.length&&dl<=14&&lm[lm.length-1]<c.target-0.5){bump('warn');L.push('最近一次模考总分 '+lm[lm.length-1]+'，距离目标 '+c.target+' 还差 '+(c.target-lm[lm.length-1])+'，剩 '+dl+' 天，抓住最弱项。')}
+  if(!L.length)L.push('进度正常，继续保持。');
+  const head={ok:'✅ 进度正常',info:'ℹ️ 提醒',warn:'⚠️ 注意，进度偏慢',bad:'🚨 你落后了'}[lvl];
+  return '<div class="banner '+lvl+'"><b>'+head+'</b><ul>'+L.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+}
+function viewToday(){
+  const c=S.settings,today=todayStr(),d=dayOf(viewDate);
+  const isToday=viewDate===today;
+  const mins=minutesByDate();
+  const mt=mins[viewDate]||0;
+  const dl=dayDiff(today,c.examDate);
+  const t=S.timer,sk=skillMinutes(viewDate,viewDate);
+  let h='<div class="top"><div><h1>'+(isToday?'今日学习':'学习日 · '+mdw(viewDate))+'</h1><div class="sub">'+mdw(viewDate)+' · '+(dl>0?'距考试 <b>'+dl+'</b> 天':dl===0?'今天考试':'考试已过')+'</div></div>'
+   +'<div class="flex"><button class="sm" data-a="dprev">◀</button>'+(isToday?'':'<button class="sm" data-a="dtoday">回今天</button>')+'<button class="sm" data-a="dnext">▶</button></div></div>';
+  h+=bannerHTML();
+  if(d){
+    const tot=d.tasks.length,done=d.tasks.filter(x=>S.done[x.id]).length;
+    h+='<div class="card"><div class="flex"><span class="badge">'+PHASE[d.phase]+'</span><span class="sub">第 '+(d.i+1)+' / '+genPlan().length+' 天</span><span class="sp"></span><span class="sub">已完成 '+done+' / '+tot+' · 计划 '+dayMin(d)+' 分钟</span></div><div class="hint" style="margin:6px 0 0">'+PHASEDESC[d.phase]+'</div></div>';
+  }
+  h+='<div class="card"><div class="flex"><b>已学 '+mt+' / '+c.goal+' 分钟</b><span class="sp"></span><span class="sub">'+(mt>=c.goal?'🎉 今日达标':'还差 '+Math.max(0,c.goal-mt)+' 分钟')+'</span></div>'+bar(mt/c.goal*100,mt>=c.goal?'ok':'')
+   +'<div class="legend">'+SKORDER.filter(k=>sk[k]).map(k=>'<span><i style="background:'+SKCOLOR[k]+'"></i>'+SK[k]+' '+sk[k]+'</span>').join('')+(Object.keys(sk).length?'':'<span>今天还没有学习记录</span>')+'</div></div>';
+  h+='<div class="card timer" id="timercard"><h2>'+(t.mode==='focus'?'🍅 专注计时':'☕ 休息')+' <span class="sub">（'+c.focus+' 分钟专注 / '+c.brk+' 分钟休息）</span></h2>'
+   +'<div class="pills">'+SKORDER.filter(k=>k!=='X'||true).map(k=>'<button class="pill'+(t.skill===k?' on':'')+'" data-a="tskill" data-k="'+k+'"'+(t.running&&t.mode==='focus'?' disabled':'')+'>'+SK[k]+'</button>').join('')+'</div>'
+   +'<div class="clock" id="clock">'+clockStr(tRemain())+'</div>'
+   +'<div class="flex" style="justify-content:center">'+(t.running?'<button class="p" data-a="tpause">暂停</button>':'<button class="p" data-a="tstart">'+(t.remain<tDur()?'继续':'开始')+'</button>')
+   +'<button data-a="tfinish">'+(t.mode==='focus'?'提前结束并记录':'跳过休息')+'</button><button data-a="treset">重置</button></div>'
+   +'<div class="hint" style="margin-top:8px">计时结束自动把专注分钟记到「'+SK[t.skill]+'」。关闭页面也不会丢，时间按时钟计算。</div></div>';
+  h+='<div class="card"><h2>今日任务</h2>';
+  if(!d){h+='<div class="sub">'+(viewDate<c.startDate?'计划还没开始（开始日 '+mdw(c.startDate)+'）。':'这一天不在学习计划内。')+'</div>'}
+  else h+=d.tasks.map(x=>'<div class="task'+(S.done[x.id]?' done':'')+'"><input type="checkbox" data-a="chk" data-id="'+x.id+'"'+(S.done[x.id]?' checked':'')+'><div class="sp"><div class="tt">'+chip(x.skill)+esc(x.title)+'</div>'+(x.detail?'<div class="td">'+esc(x.detail)+'</div>':'')+'</div><div style="text-align:right"><div class="tm">'+(x.min?x.min+' 分钟':'')+'</div>'+(x.min?'<button class="sm" data-a="tgo" data-k="'+x.skill+'">▶ 计时</button>':'')+'</div></div>').join('');
+  h+='</div>';
+  const todayLogs=S.logs.filter(l=>l.date===viewDate);
+  h+='<div class="card"><h2>补录学习时间</h2><div class="hint" style="margin-bottom:8px">没开计时器也可以手动记，记在 '+mdw(viewDate)+'。</div><div class="flex"><select id="mlSkill" style="width:auto">'+SKORDER.map(k=>'<option value="'+k+'">'+SK[k]+'</option>').join('')+'</select><input id="mlMin" type="number" min="1" max="600" placeholder="分钟" style="width:100px"><button class="p" data-a="mladd">记录</button></div>'
+   +(todayLogs.length?'<div style="margin-top:10px">'+todayLogs.slice().reverse().map(l=>'<div class="flex" style="padding:4px 0;border-top:1px solid var(--line)">'+chip(l.skill)+'<span>'+l.min+' 分钟</span><span class="hint">'+(l.src==='manual'?'手动':'计时')+' '+new Date(l.ts).toTimeString().slice(0,5)+'</span><span class="sp"></span><button class="sm danger" data-a="ldel" data-id="'+l.id+'">删除</button></div>').join('')+'</div>':'')+'</div>';
+  return h;
+}
+function viewWatch(){
+  const c=S.settings,today=todayStr(),mins=minutesByDate(),mt=mins[today]||0;
+  const dl=dayDiff(today,c.examDate),total=genPlan().length;
+  const [mon,sun]=weekRange(),wc=weekCompletion(),wsk=skillMinutes(mon,sun),wmin=Object.values(wsk).reduce((a,b)=>a+b,0);
+  const idx=Math.min(total,Math.max(0,dayDiff(c.startDate,today)+1));
+  const b=behind();
+  let h='<h1>学习监督</h1><div class="sub">用数据盯着自己</div>'+bannerHTML();
+  h+='<div class="grid"><div class="stat"><b>'+streak()+' 天</b><span>🔥 连续打卡（每天 ≥ '+c.line+' 分钟）</span></div>'
+   +'<div class="stat"><b>'+mt+' / '+c.goal+'</b><span>今日分钟 / 目标</span>'+bar(mt/c.goal*100,mt>=c.goal?'ok':'')+'</div>'
+   +'<div class="stat"><b>'+(wc.pct==null?'—':wc.pct+'%')+'</b><span>本周任务完成率（截至今天 '+wc.done+'/'+wc.tot+'）</span>'+bar(wc.pct||0)+'</div>'
+   +'<div class="stat"><b>'+(dl>=0?dl+' 天':'已过')+'</b><span>距考试 '+c.examDate+'</span>'+bar(total?idx/total*100:0)+'</div>'
+   +'<div class="stat"><b>'+Math.round(wmin/60*10)/10+' h</b><span>本周累计学习（目标 '+Math.round(c.goal*7/60)+' h）</span>'+bar(wmin/(c.goal*7)*100)+'</div></div>';
+  h+='<div class="card"><h2>近 14 天学习分钟</h2>'+chartMinutes()+'</div>';
+  if(b.days.length)h+='<div class="card"><h2>落后的任务</h2>'+b.days.slice(-7).map(x=>'<div class="dayrow" data-a="goday" data-d="'+x.date+'"><span>'+mdw(x.date)+'</span><span>'+x.n+' 项 · '+x.min+' 分钟 →去补</span></div>').join('')+(b.days.length>7?'<div class="hint">仅显示最近 7 天，共 '+b.days.length+' 天有未完成。</div>':'')+'</div>';
+  // skill level vs target
+  const ms=S.mocks.slice().sort((a,b)=>a.date<b.date?-1:1);
+  const latest=k=>{for(let i=ms.length-1;i>=0;i--)if(ms[i][k]!=null)return{v:ms[i][k],src:'模考'};return{v:c.base[k],src:'基线'}};
+  h+='<div class="card"><h2>各科最新水平 vs 目标 '+c.target+'</h2>'+['L','R','W','S'].map(k=>{const l=latest(k),gap=Math.round((c.target-l.v)*2)/2;return '<div style="margin:8px 0"><div class="flex">'+chip(k)+'<b>'+l.v+'</b><span class="hint">（'+l.src+'）</span><span class="sp"></span><span class="sub">'+(gap>0?'还差 '+gap:'已达标')+'</span></div>'+bar(l.v/c.target*100,gap<=0?'ok':'')+'</div>'}).join('')+'</div>';
+  h+='<div class="card"><h2>模考成绩趋势</h2>'+chartMocks()+'</div>';
+  h+='<div class="card"><h2>记录一次模考</h2><div class="row"><div><label>日期</label><input type="date" id="mDate" value="'+today+'"></div>'+['L','R','W','S'].map(k=>'<div><label>'+SK[k]+'（0–9）</label><input type="number" id="m'+k+'" min="0" max="9" step="0.5" inputmode="decimal"></div>').join('')+'</div>'
+   +'<div class="row"><div style="grid-column:1/-1"><label>备注（如：剑桥 17 Test 2，阅读超时）</label><input id="mNote" maxlength="80"></div></div><div class="flex"><b id="mOv">总分：—</b><span class="hint">四项平均，按雅思规则取整到 0.5（.25→.5，.75→下一整分）。没做的科目留空则不计总分。</span><span class="sp"></span><button class="p" data-a="madd">保存</button></div>'
+   +(ms.length?'<table style="margin-top:12px"><tr><th>日期</th><th>听</th><th>读</th><th>写</th><th>说</th><th>总分</th><th></th></tr>'+ms.slice().reverse().map(m=>{const o=overall(m);return '<tr><td>'+m.date.slice(5)+'</td><td>'+(m.L??'')+'</td><td>'+(m.R??'')+'</td><td>'+(m.W??'')+'</td><td>'+(m.S??'')+'</td><td><b style="color:'+(o!=null&&o>=c.target?'var(--ok)':'var(--text)')+'">'+(o??'—')+'</b></td><td><button class="sm danger" data-a="mdel" data-id="'+m.id+'">删</button></td></tr>'+(m.note?'<tr><td colspan="7" class="hint" style="text-align:left">'+esc(m.note)+'</td></tr>':'')}).join('')+'</table>':'')+'</div>';
+  h+='<div class="card"><h2>数据备份</h2><div class="hint" style="margin-bottom:8px">数据只存在这台设备的浏览器里，换设备或清缓存会丢。建议每周导出一次。'+(S.lastExport?' 上次导出：'+new Date(S.lastExport).toLocaleString('zh-CN'):' 还没有导出过。')+'</div><div class="flex"><button class="p" data-a="export">导出 JSON</button><button data-a="import">导入 JSON</button></div></div>';
+  return h;
+}
+function viewPlan(){
+  const c=S.settings,today=todayStr(),days=genPlan();
+  let h='<h1>学习计划</h1><div class="sub">'+c.startDate+' → '+c.examDate+' · 共 '+days.length+' 天 · '+(c.module==='A'?'学术类 Academic':'培训类 General')+' · 目标 '+c.target+'</div>';
+  if(!days.length)return h+'<div class="banner bad">考试日期早于开始日期，请到「设置」修改。</div>';
+  const phs=['diag','build','sprint','final','exam'];
+  h+='<div class="card">'+phs.map(p=>{const ds=days.filter(d=>d.phase===p);if(!ds.length)return'';return '<div style="margin:8px 0"><div class="flex"><span class="badge">'+PHASE[p]+'</span><b>'+ds[0].date.slice(5)+(ds.length>1?' ～ '+ds[ds.length-1].date.slice(5):'')+'</b><span class="sub">'+ds.length+' 天</span></div><div class="hint">'+PHASEDESC[p]+'</div></div>'}).join('')+'</div>';
+  const weeks=[];days.forEach((d,i)=>{const w=Math.floor(i/7);(weeks[w]=weeks[w]||[]).push(d)});
+  const cw=Math.max(0,Math.floor((dayDiff(c.startDate,today))/7));
+  h+='<div class="card"><h2>每周明细</h2><div class="hint">点某一天可跳到当天的任务页。</div>'+weeks.map((ws,wi)=>{
+    const tt=ws.reduce((a,d)=>a+d.tasks.length,0),dn=ws.reduce((a,d)=>a+d.tasks.filter(t=>S.done[t.id]).length,0);
+    return '<details'+(wi===cw?' open':'')+'><summary>第 '+(wi+1)+' 周 · '+ws[0].date.slice(5)+' ～ '+ws[ws.length-1].date.slice(5)+' <span class="sub">完成 '+dn+'/'+tt+'</span></summary>'+ws.map(d=>{
+      const tk=d.tasks.filter(t=>t.min>0);const done=d.tasks.filter(t=>S.done[t.id]).length;
+      return '<div class="dayrow'+(d.date===today?' today':'')+'" data-a="goday" data-d="'+d.date+'"><span><b>'+mdw(d.date)+'</b> <span class="badge">'+PHASE[d.phase]+'</span><br><span class="hint">'+tk.map(t=>SK[t.skill]).filter((x,i,a)=>a.indexOf(x)===i).join('·')+'</span></span><span class="sub" style="text-align:right">'+dayMin(d)+' 分钟<br>'+done+'/'+d.tasks.length+(done===d.tasks.length?' ✅':'')+'</span></div>'}).join('')+'</details>'}).join('')+'</div>';
+  h+='<div class="card"><h2>资源说明</h2><div class="hint">任务里的“剑桥雅思 14–19”指剑桥官方真题系列（每册 4 套 Test）。学术类用学术版，培训类用对应的 General Training 版。口语、写作的题目方向为常见话题分类，具体题目请用你手上的真题册、老师或机经资料补充。</div></div>';
+  return h;
+}
+function viewSettings(){
+  const c=S.settings;
+  const b=k=>'<div><label>'+SK[k]+' 当前水平</label><input type="number" step="0.5" min="0" max="9" data-s="base.'+k+'" value="'+c.base[k]+'"></div>';
+  return '<h1>设置</h1><div class="sub">修改后计划会自动重新生成；已勾选的任务按日期保留</div>'
+  +'<div class="card"><h2>考试与目标</h2><div class="row"><div><label>考试日期</label><input type="date" data-s="examDate" value="'+c.examDate+'"></div><div><label>计划开始日</label><input type="date" data-s="startDate" value="'+c.startDate+'"></div><div><label>目标总分</label><input type="number" step="0.5" min="4" max="9" data-s="target" value="'+c.target+'"></div><div><label>考试类型</label><select data-s="module"><option value="A"'+(c.module==='A'?' selected':'')+'>学术类 Academic</option><option value="G"'+(c.module==='G'?' selected':'')+'>培训类 General</option></select></div></div>'
+  +'<div class="hint">目标分数请以目标院校/签证（如澳洲方向）官网当前要求为准，分项最低分也要留意。</div></div>'
+  +'<div class="card"><h2>当前水平（估计，诊断后再改）</h2><div class="row">'+['L','R','W','S'].map(b).join('')+'</div><div class="hint">离目标越远的科目，分项强化阶段每天分到的时间越多。</div></div>'
+  +'<div class="card"><h2>每日目标与计时</h2><div class="row"><div><label>每日目标（分钟）</label><input type="number" step="15" min="30" max="600" data-s="goal" value="'+c.goal+'"></div><div><label>打卡线（分钟）</label><input type="number" step="15" min="15" max="600" data-s="line" value="'+c.line+'"></div><div><label>专注（分钟）</label><input type="number" min="5" max="90" data-s="focus" value="'+c.focus+'"></div><div><label>休息（分钟）</label><input type="number" min="0" max="30" data-s="brk" value="'+c.brk+'"></div></div><div class="hint">连续打卡按“当天学习分钟 ≥ 打卡线”计算。</div>'
+  +('Notification' in window&&Notification.permission==='default'?'<div style="margin-top:8px"><button data-a="notif">开启计时结束通知</button></div>':'')+'</div>'
+  +'<div class="card"><h2>数据</h2><div class="flex"><button class="p" data-a="export">导出 JSON</button><button data-a="import">导入 JSON</button><button class="danger" data-a="reset">清空全部数据</button></div></div>'
+  +'<div class="hint" style="text-align:center;margin:18px 0">雅思教练 · 数据只保存在本机浏览器</div>';
+}
+function render(){
+  const app=document.getElementById('app');
+  const st=window.scrollY;
+  app.innerHTML=view==='today'?viewToday():view==='watch'?viewWatch():view==='plan'?viewPlan():viewSettings();
+  document.getElementById('nav').innerHTML=[['today','📝','今日'],['watch','📊','监督'],['plan','🗓️','计划'],['settings','⚙️','设置']].map(([k,i,n])=>'<button class="'+(view===k?'on':'')+'" data-a="nav" data-k="'+k+'"><span class="i">'+i+'</span>'+n+'</button>').join('');
+  if(view==='watch')updateOv();
+  window.scrollTo(0,st);
+}
+function updateOv(){const m={};['L','R','W','S'].forEach(k=>{const e=document.getElementById('m'+k);if(e&&e.value!=='')m[k]=+e.value});const o=overall(m);const e=document.getElementById('mOv');if(e)e.textContent='总分：'+(o==null?'—':o)}
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;
+  if(a==='nav'){view=el.dataset.k;location.hash=view;render();window.scrollTo(0,0)}
+  else if(a==='dprev'){viewDate=addDays(viewDate,-1);render()}
+  else if(a==='dnext'){viewDate=addDays(viewDate,1);render()}
+  else if(a==='dtoday'){viewDate=todayStr();render()}
+  else if(a==='goday'){viewDate=el.dataset.d;view='today';location.hash='today';render();window.scrollTo(0,0)}
+  else if(a==='tstart')tStart();else if(a==='tpause')tPause();else if(a==='treset')tReset();else if(a==='tfinish')tFinish();
+  else if(a==='tskill'){S.timer.skill=el.dataset.k;save();render()}
+  else if(a==='tgo'){if(!(S.timer.running&&S.timer.mode==='focus'))S.timer.skill=el.dataset.k;save();render();document.getElementById('timercard').scrollIntoView({behavior:'smooth',block:'center'})}
+  else if(a==='mladd'){const m=Math.round(+document.getElementById('mlMin').value);if(!(m>=1&&m<=600)){toast('请输入 1–600 的分钟数');return}addLog(document.getElementById('mlSkill').value,m,viewDate,'manual');save();render();toast('已记录')}
+  else if(a==='ldel'){S.logs=S.logs.filter(l=>l.id!==el.dataset.id);save();render()}
+  else if(a==='madd'){
+    const m={id:Date.now()+'',date:document.getElementById('mDate').value||todayStr(),note:document.getElementById('mNote').value.trim()};let any=false;
+    for(const k of['L','R','W','S']){const v=document.getElementById('m'+k).value;if(v!==''){const x=+v;if(isNaN(x)||x<0||x>9){toast('分数需在 0–9 之间');return}m[k]=Math.round(x*2)/2;any=true}}
+    if(!any){toast('至少填一个科目的分数');return}
+    S.mocks.push(m);save();render();toast('已保存'+(overall(m)!=null?'，总分 '+overall(m):''));
+  }
+  else if(a==='mdel'){if(confirm('删除这条模考记录？')){S.mocks=S.mocks.filter(m=>m.id!==el.dataset.id);save();render()}}
+  else if(a==='export'){const blob=new Blob([JSON.stringify({app:'ielts-coach',exported:new Date().toISOString(),data:S},null,1)],{type:'application/json'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download='ielts-coach-backup-'+todayStr()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);S.lastExport=Date.now();save();render()}
+  else if(a==='import')document.getElementById('file').click();
+  else if(a==='reset'){if(confirm('确定清空全部数据（计划设置、打卡、模考记录）？建议先导出备份。')){S=defaults();save();planCache.key='';viewDate=todayStr();render();toast('已重置')}}
+  else if(a==='notif'){Notification.requestPermission().then(()=>render())}
+});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.dataset.s){
+    const k=el.dataset.s;let v=el.value;
+    const numeric=['target','goal','line','focus','brk'].includes(k)||k.startsWith('base.');
+    if(numeric){v=parseFloat(v);if(isNaN(v)){render();return}}
+    if((k==='examDate'||k==='startDate')&&!v){render();return}
+    if(k.startsWith('base.'))S.settings.base[k.slice(5)]=Math.min(9,Math.max(0,v));
+    else if(k==='target')S.settings.target=Math.min(9,Math.max(4,v));
+    else if(k==='goal'||k==='line'||k==='focus'||k==='brk'){S.settings[k]=Math.max(k==='brk'?0:5,Math.round(v));if((k==='focus'||k==='brk')&&!S.timer.running){S.timer.mode='focus';S.timer.remain=S.settings.focus*60000}}
+    else S.settings[k]=v;
+    save();render();toast('已保存');
+  }else if(el.id==='file'){
+    const f=el.files[0];if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{try{const j=JSON.parse(r.result);const d=j.data||j;if(!d||!d.settings||!Array.isArray(d.logs)||!Array.isArray(d.mocks))throw 0;if(!confirm('导入会覆盖当前全部数据，继续？'))return;S=migrate(d);S.timer.running=false;S.timer.mode='focus';S.timer.remain=S.settings.focus*60000;save();planCache.key='';render();toast('导入成功')}catch(x){toast('文件格式不对，导入失败')}el.value=''};
+    r.readAsText(f);
+  }
+});
+document.addEventListener('input',e=>{if(/^m[LRWS]$/.test(e.target.id))updateOv()});
+document.addEventListener('change',e=>{if(e.target.dataset.a==='chk'){const id=e.target.dataset.id;if(e.target.checked)S.done[id]=1;else delete S.done[id];save();render()}});
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(['today','watch','plan','settings'].includes(v)&&v!==view){view=v;render()}});
+save();render();
+</script>
+</body>
+</html>
